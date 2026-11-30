@@ -116,6 +116,14 @@ const Render = {
     ].filter(Boolean);
   },
 
+  /**
+   * Returns a copy of a data/*.json value with every `{companyCount}` token replaced, so copy that
+   * quotes the employer total never goes stale. Apply once, right after loading the data.
+   */
+  fillCompanyCount(data, total) {
+    return JSON.parse(JSON.stringify(data).split('{companyCount}').join(String(total)));
+  },
+
   applyHeadMeta(site) {
     if (typeof document === 'undefined' || !site) return;
     const title = site.documentTitle || '';
