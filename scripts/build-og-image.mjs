@@ -9,7 +9,7 @@
  * Colours mirror the light-theme tokens in assets/css/site.css (:root).
  */
 import { chromium } from 'playwright';
-import { readFileSync, mkdirSync, statSync } from 'fs';
+import { readFileSync, mkdirSync, statSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath, URL } from 'url';
 
@@ -67,6 +67,9 @@ try {
 } finally {
   await browser.close();
 }
+
+// Records the count drawn into the image so scripts/verify-counts.js can detect a stale PNG.
+writeFileSync(join(ROOT, 'scripts', 'data', 'og-image.json'), JSON.stringify({ companyCount: companies.length }, null, 2) + '\n');
 
 const kb = statSync(OUT).size / 1024;
 console.log(`Wrote ${OUT} (${WIDTH}×${HEIGHT}, ${kb.toFixed(1)} KB)`);

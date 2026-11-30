@@ -399,6 +399,8 @@ const App = {
           resources,
           ownerPlaybook
         ]) => {
+          site = Render.fillCompanyCount(site, companies.length);
+          allChapters = Render.fillCompanyCount(allChapters, companies.length);
           const productMode = Render.resolveProductMode(site);
           const chapters = Render.chaptersForMode(allChapters, site);
           const learning = { glossary, technologies, careerPaths, interviews, templates, resources };

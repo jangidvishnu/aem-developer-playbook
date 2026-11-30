@@ -9,10 +9,13 @@ const path = require('path');
 
 const Search = require(path.join(__dirname, '..', 'assets', 'js', 'search.js'));
 globalThis.Search = Search;
+const Render = require(path.join(__dirname, '..', 'assets', 'js', 'render.js'));
 
-const chapters = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'chapters.json'), 'utf8'));
+const rawChapters = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'chapters.json'), 'utf8'));
 const companies = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'companies.json'), 'utf8'));
-const site = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'site.json'), 'utf8'));
+const rawSite = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'site.json'), 'utf8'));
+const chapters = Render.fillCompanyCount(rawChapters, companies.length);
+const site = Render.fillCompanyCount(rawSite, companies.length);
 const roadmaps = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'roadmaps.json'), 'utf8'));
 
 function loadLearning() {
@@ -35,7 +38,7 @@ const cases = [
   { query: 'Adobe', expectInResults: { source: 'company', id: 'adobe' } },
   { query: 'mission', expectTopSource: 'chapter', expectTopId: 'mission' },
   { query: 'AEM foundation', expectInResults: { source: 'roadmap', id: 'aem-foundation' } },
-  { query: '296 AEM employers', expectTopSource: 'site', expectTopId: 'hero' },
+  { query: `${companies.length} AEM employers`, expectTopSource: 'site', expectTopId: 'hero' },
   { query: 'honest', expectTopSource: 'chapter', expectTopId: 'mission' },
   { query: 'HTL', expectInResults: { source: 'glossary', id: 'htl' } },
   { query: 'behavioral', expectInResults: { source: 'interview', id: 'int-behavior-star' } },

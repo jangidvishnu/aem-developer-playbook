@@ -53,7 +53,8 @@ function isSpecificJobPostingUrl(url) {
     /taleo\.net\/[^?]+jobdetail/i,
     /indeed\.com\/viewjob/i,
     /careers\.[^/]+\/[^?]*\/job\/[^/?#]+/i,
-    /jobs\.[^/]+\/[^?]*\/job\/[^/?#]+/i
+    /jobs\.[^/]+\/[^?]*\/job\/[^/?#]+/i,
+    /jobs\.apple\.com\/[^/]+\/details\/\d+/i
   ];
   if (JOB_PATTERNS.some(p => p.test(u))) return true;
 

@@ -28,6 +28,13 @@ independently loadable and has one clear owner topic.
 | `data/templates.json` | Reusable templates (resume bullets, interview answers, etc.) | **Live** (Milestone 7) |
 | `data/interviews.json` | Interview questions/prep material, tagged by company/technology | **Live** (Milestone 7) |
 
+## Count token
+
+In `data/site.json` and `data/chapters.json`, write `{companyCount}` instead of a typed employer total.
+`Render.fillCompanyCount()` fills it at load time and during prerender. `assets/og/og-image.png` is a static file:
+run `node scripts/build-og-image.mjs` after the count changes. `scripts/verify-counts.js` (in `npm run verify`)
+fails on a typed total or a stale image.
+
 ## Site schema (`data/site.json`) — Milestones 4 + 11
 
 ```json

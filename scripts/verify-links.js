@@ -8,7 +8,10 @@
  *   ok       2xx                          → link works
  *   redirect ends on a different host     → works but destination moved (worth a look)
  *   blocked  401/403/429/5xx/timeout/TLS  → likely anti-bot; probably fine in a real browser
- *   dead     404/410/DNS failure          → broken; needs fixing or dropping
+ *   dead     404/410/DNS failure, or a 2xx page that says the job/page is gone (soft 404)
+ *            → broken; needs fixing or dropping
+ *
+ * Pages that only show "gone" after client-side scripts run still need a browser check.
  *
  * Usage:
  *   node scripts/verify-links.js                     # check every careersUrl
@@ -71,6 +74,17 @@ function classify(status) {
   return 'blocked';
 }
 
+const GONE_TITLE = /\b(page not found|job not found|no job details found|404 (error|not found))\b/i;
+
+/** Reason a 2xx page is really gone, or null. */
+function softNotFound(url, html) {
+  const title = ((html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || '').trim();
+  if (GONE_TITLE.test(title)) return `soft 404: "${title}"`;
+  // An expired Apple posting returns 200 with an empty title; live ones are titled after the job.
+  if (/\/\/jobs\.apple\.com\/[^/]+\/details\//i.test(url) && !title) return 'soft 404: expired Apple posting';
+  return null;
+}
+
 function hostOf(url) {
   try {
     return new URL(url).host.replace(/^www\./, '');
@@ -84,7 +98,8 @@ async function fetchOnce(url, method, timeout) {
   const t = setTimeout(() => ctrl.abort(), timeout);
   try {
     const res = await fetch(url, { method, redirect: 'follow', headers: BROWSER_HEADERS, signal: ctrl.signal });
-    return { status: res.status, finalUrl: res.url };
+    const html = res.ok ? await res.text() : '';
+    return { status: res.status, finalUrl: res.url, html };
   } finally {
     clearTimeout(t);
   }
@@ -97,14 +112,15 @@ async function checkUrl(url, timeout) {
   // Prefer GET (many sites 405/403 on HEAD); one retry for transient/timeout.
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const { status, finalUrl } = await fetchOnce(url, 'GET', timeout);
+      const { status, finalUrl, html } = await fetchOnce(url, 'GET', timeout);
       let category = classify(status);
       if (category === 'ok') {
         const from = hostOf(url);
         const to = hostOf(finalUrl);
         if (from && to && from !== to) category = 'redirect';
       }
-      const out = { category, status, finalUrl };
+      const gone = html ? softNotFound(url, html) : null;
+      const out = gone ? { category: 'dead', status, finalUrl, note: gone } : { category, status, finalUrl };
       if (category === 'blocked' && status >= 500 && attempt === 0) continue; // retry 5xx once
       return out;
     } catch (err) {

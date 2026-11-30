@@ -4,6 +4,28 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/). Entries 
 by version number while the project is pre-release. Never delete an entry — if something is reversed, add a new
 entry noting the reversal.
 
+## Unreleased — add Apple
+
+### Added
+
+- Apple (priority 7) in `data/companies.json`, checked on jobs.apple.com on 2026-11-30, with AEM-mentioning
+  openings in Bengaluru, Hyderabad, Sunnyvale and New York. Products: Sites, Assets, Target
+  and Analytics. `ownerVerified: false` until the owner reviews it.
+- `scripts/hiring-gate.js` now treats Apple job pages (`jobs.apple.com/<locale>/details/<id>/…`) as specific
+  postings.
+
+### Fixed
+
+- Employer total in the hero, Companies summary and share-card alt text was hand-typed. `data/*.json` now uses a
+  `{companyCount}` token filled by `Render.fillCompanyCount()`; share card image regenerated.
+
+### Process
+
+- Agent rules: open every saved URL, never hand-type derived counts, and add a rule when the owner points out a
+  mistake.
+- `npm run verify` now fails on a hand-typed employer total or a stale share image (`scripts/verify-counts.js`).
+- `npm run check-links` reports pages that load but say the job is gone (including expired Apple postings) as dead.
+
 ## Unreleased — share card wording
 
 ### Changed

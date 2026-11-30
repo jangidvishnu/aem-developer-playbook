@@ -61,7 +61,9 @@ function replaceMarker(html, name, content) {
 /** Builds every prerendered fragment from data/*.json. Mirrors assets/js/app.js's App.boot() render
  *  calls exactly (same functions, same arguments) for the always-published product-mode view. */
 function buildFragments(Render, data) {
-  const { allChapters, companies, site, roadmaps, ownerPlaybook, learning } = data;
+  const { companies, roadmaps, ownerPlaybook, learning } = data;
+  const site = Render.fillCompanyCount(data.site, companies.length);
+  const allChapters = Render.fillCompanyCount(data.allChapters, companies.length);
   const productMode = Render.resolveProductMode(site);
   const chapters = Render.chaptersForMode(allChapters, site);
   const renderOpts = { productMode };
