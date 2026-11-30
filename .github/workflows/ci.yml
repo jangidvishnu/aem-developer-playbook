@@ -24,6 +24,7 @@ jobs:
           node scripts/verify-owner-playbook.js
           node scripts/verify-companies.js
           node scripts/verify-learning.js
+          node scripts/verify-counts.js
           node scripts/verify-prerender.js
       - name: Lint (ESLint + Prettier)
         run: npm run lint

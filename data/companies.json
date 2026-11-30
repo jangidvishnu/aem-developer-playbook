@@ -5048,6 +5048,64 @@
     "hiringIndia": true
   },
   {
+    "id": "apple",
+    "name": "Apple",
+    "priority": 7,
+    "industry": "Technology",
+    "companyType": "Product",
+    "hq": "Cupertino, USA",
+    "indiaPresence": true,
+    "hiringIndia": true,
+    "careersUrl": "https://www.apple.com/careers/in/",
+    "locations": [
+      {
+        "city": "Bengaluru",
+        "country": "India"
+      },
+      {
+        "city": "Hyderabad",
+        "country": "India"
+      },
+      {
+        "city": "Cupertino",
+        "country": "United States"
+      },
+      {
+        "city": "Sunnyvale",
+        "country": "United States"
+      },
+      {
+        "city": "New York",
+        "country": "United States"
+      }
+    ],
+    "products": [
+      "sites",
+      "assets",
+      "target",
+      "analytics"
+    ],
+    "roles": [
+      "Senior UI Engineer - Web",
+      "DevOps Engineer, Retail Engineering",
+      "Digital Marketing Web Experience Lead",
+      "Content Developer - Retail & Marcom Engineering"
+    ],
+    "notes": "Apple's Marketing, Marcom and Retail Engineering teams hire people with AEM experience. Job titles often do not mention AEM, so search for \"AEM\" and read the qualifications. Recent openings include web UI and DevOps roles in Bengaluru and Hyderabad, plus US roles in Sunnyvale and New York.",
+    "evidence": [
+      "https://jobs.apple.com/en-us/details/200695960-2459/digital-marketing-web-experience-lead",
+      "https://jobs.apple.com/en-us/details/200694660-3956/content-developer-retail-marcom-engineering"
+    ],
+    "hiringEvidence": [
+      "https://jobs.apple.com/en-us/details/200690650-0321/senior-ui-engineer-web",
+      "https://jobs.apple.com/en-us/details/200682338-1052/devops-engineer-retail-engineering",
+      "https://jobs.apple.com/en-us/details/200689607-3956/devops-engineer-retail-and-marcom-engineering"
+    ],
+    "verifiedAt": "2026-11-30",
+    "jobSearchUrl": "https://jobs.apple.com/en-us/search?search=AEM",
+    "ownerVerified": false
+  },
+  {
     "id": "athenahealth",
     "name": "athenahealth",
     "priority": 7,

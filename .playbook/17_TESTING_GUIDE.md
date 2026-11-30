@@ -12,6 +12,7 @@
 - `scripts/verify-owner-playbook.js` — owner playbook schema (Milestone 10).
 - `scripts/verify-companies.js` — `data/companies.json` schema + hiring gate (Milestone 6/13).
 - `scripts/verify-learning.js` — learning data schema and minimum counts (Milestone 7).
+- `scripts/verify-counts.js` — no hand-typed employer totals in `data/`; share image rebuilt for the current count.
 - `scripts/verify-prerender.js` — regenerates prerendered `index.html`/`sitemap.xml`/`robots.txt` in memory and
   byte-compares against what's committed, failing if `data/*.json` changed without re-running `npm run prerender`
   (Milestone 14, DR-022).

@@ -12,6 +12,9 @@ Full detail (field-pass table, priority rubric): `.playbook/07_RESEARCH_GUIDE.md
 
 - **Evidence only, never guess** — employer > Adobe case study > secondary > inference (label inference). Applies
   to `products`, `remote`, `noticePolicy`, `hiringActive`, `locations`. Omit unknown optional keys.
+- **Open every URL** you add or change (`careersUrl`, `jobSearchUrl`, `evidence`, `hiringEvidence`) and confirm
+  the page shows the posting/AEM mention. HTTP 200 or a passing `check-links` is not enough: expired postings can
+  return 200 ("No job details found") or redirect. Don't take `roles`, `locations` or `notes` from dead pages.
 - **Complete field pass** on every new/refreshed row — no partial publish.
 - Public rows need AEM usage in `evidence` + http `hiringEvidence`.
 - **`careersUrl`** employer-owned (site or its ATS) — never job boards (Naukri, Cutshort, Indeed, LinkedIn `/jobs`…);
@@ -27,4 +30,6 @@ Full detail (field-pass table, priority rubric): `.playbook/07_RESEARCH_GUIDE.md
 - Live DB is `data/companies.json` only; archive research is historical — re-verify before use.
 - Workday/SuccessFactors/Phenom careers pages render client-side — check them in the browser (Claude in Chrome)
   before calling them dead.
-- After edits: `node scripts/verify-companies.js`; `npm run check-links` after batches; `npm run prerender`.
+- After edits: `node scripts/verify-companies.js`; `npm run check-links` after batches (posting links: add
+  `-- --fields careersUrl,jobSearchUrl,evidence,hiringEvidence`); `npm run prerender`.
+- Row added or removed: also `node scripts/build-og-image.mjs` (count is drawn into the image).
